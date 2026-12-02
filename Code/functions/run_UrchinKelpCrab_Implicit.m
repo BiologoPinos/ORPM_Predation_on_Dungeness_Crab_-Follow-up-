@@ -71,7 +71,38 @@ function [kt,ut,GC,cft,cmt,RK_noise,prey_consumed] = run_UrchinKelpCrab_Implicit
 
 % Other parameters
     dist_yrs = dist.yrs;
+
+    % Kelp dynamics scenario
+        if isfield(dist, 'kelp_mode')
+            kelp_mode = validatestring(dist.kelp_mode, ...
+                {'standard', 'permanent', 'barren'});
+        else
+            kelp_mode = 'standard';
+        end
+
+    % Validate seasonal kelp biomass
+        if strcmp(kelp_mode, 'permanent')
     
+            assert(isfield(dist, 'kelp_seasonal'), ...
+                'Permanent kelp requires dist.kelp_seasonal.');
+    
+            kelp_seasonal = dist.kelp_seasonal; % only this line is necessary
+    
+            validateattributes(kelp_seasonal, {'numeric'}, ...
+                {'real', 'finite', 'nonnegative', 'size', [3 4]});
+
+        % Ensure that the seasonal cycle does not trigger the barren-state prey preference response
+            standing_kelp = sum(kelp_seasonal(1:2,:), 1);
+
+            low_kelp = standing_kelp < kmin;
+
+            next_season_low = low_kelp([2 3 4 1]);
+
+            assert(~any(low_kelp & next_season_low), ...
+                ['Seasonal kelp biomass remains below kmin ' ...
+                'for two consecutive seasons.']);
+    
+        end
 
 
 %% VECTORS FOR STATE VARIABLES --------------------------
@@ -84,7 +115,20 @@ function [kt,ut,GC,cft,cmt,RK_noise,prey_consumed] = run_UrchinKelpCrab_Implicit
     
     % Kelp
         kt = NaN(3,tmax,RR);
-        kt(:,1,:) = repmat(kt1(:),1,1,RR);
+        % kt(:,1,:) = repmat(kt1(:),1,1,RR);
+
+        % Initialize kelp according to the selected scenario
+        switch kelp_mode
+            case 'standard'
+                % Original initial kelp biomass
+                kt(:,1,:) = repmat(kt1(:), 1, 1, RR);
+            case 'permanent'
+                % Begin with winter kelp biomass
+                kt(:,1,:) = repmat(kelp_seasonal(:,1), 1, 1, RR);
+            case 'barren'
+                % Begin without kelp
+                kt(:,1,:) = 0;
+        end
         
     % Urchin
         ut = NaN(3,tmax,RR);
@@ -414,6 +458,8 @@ for t = 1:tmax
     
 %% RUN KELP 🌿 --------------------------
    
+if strcmp(kelp_mode, 'standard')
+
 % Kelp restoration (adding juvenile kelp biomass)
     RKr = 0;
 
@@ -482,8 +528,23 @@ for t = 1:tmax
 
 % Add juveniles
     kt(1,t+1,:) = RKnew;
-    
+   
+% Choice between other kelp scenarios (cont of line 461)    
 
+elseif strcmp(kelp_mode, 'permanent')
+
+    % Determine the season of the next state
+    next_season = mod(t, 4) + 1;
+
+    % Assign prescribed seasonal kelp biomass
+    kt(:,t+1,:) = repmat(kelp_seasonal(:,next_season), 1, 1, RR);
+
+elseif strcmp(kelp_mode, 'barren')
+
+    % Maintain the complete absence of kelp
+    kt(:,t+1,:) = 0;
+
+end
   
 end
 

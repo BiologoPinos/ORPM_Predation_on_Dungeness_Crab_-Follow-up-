@@ -12,7 +12,7 @@
 %% Single replicate run: urchin-kelp (validation)
 
     % Which replicate? 
-        R = 7973;
+        R = 9;
 
     % Plot dynamics
         figure()
@@ -29,9 +29,9 @@
             xlim([5,(T2+1)/4])
             ylim([0 12*10^4])
 
-            % % Axis
-            % ylabel('Kelp density (kg/ha)')
-            % legend('Juvenile','Adult','Drift')
+            % Axis
+            ylabel('Kelp density (kg/ha)')
+            legend('Juvenile','Adult','Drift')
 
         % Urchins 🟣 
             subplot(2,1,2)
@@ -45,10 +45,10 @@
             xlim([5,(T2+1)/4])
             ylim([0 30*10^3])
 
-            % % Axis
-            % legend('Hiding adults','Exposed adults')
-            % ylabel('Urchin density (kg/ha)')
-            % xlabel('Years')
+            % Axis
+            legend('Hiding adults','Exposed adults')
+            ylabel('Urchin density (kg/ha)')
+            xlabel('Years')
 
 %% Explore initial conditions for urchins 🟣 and crabs 🦀
     % 
@@ -93,25 +93,25 @@
     %         end
 
 %% Plot kelp 🌿 biomass vs urchin 🟣 biomass (validation)
-    % 
-    % % Plot vs/vs biomasses
-    %     figure()
-    % 
-    %     % sample summer/fall (start of fall to start of winter) over 10 yrs (after) - transect evaluation (*0.006)
-    %         kts_all = reshape(mean(sum(kts(1:2,sort([(77-41):4:77,(78-41):4:78]),1,1,:)),2),1,[])*0.006;
-    %         uts_all = reshape(mean(sum(uts(2:3,sort([(77-41):4:77,(78-41):4:78]),1,1,:)),2),1,[])*0.006;
-    % 
-    %     % Scatter plot        
-    %         hold on
-    %         scatter(uts_all, kts_all, 'k', 'filled', 'MarkerFaceAlpha',.2,'MarkerEdgeAlpha',.2)
-    % 
-    %     % Limits
-    %     xlim([0 200])
-    %     ylim([0 500])
-    % 
-    %     % Axis
-    %     xlabel('Urchin biomass (kg.60m^2)')
-    %     ylabel('Kelp biomass (kg.60m^2)')
+
+    % Plot vs/vs biomasses
+        figure()
+
+        % sample summer/fall (start of fall to start of winter) over 10 yrs (after) - transect evaluation (*0.006)
+            kts_all = reshape(mean(sum(kts(1:2,sort([(77-41):4:77,(78-41):4:78]),1,1,:)),2),1,[])*0.006;
+            uts_all = reshape(mean(sum(uts(2:3,sort([(77-41):4:77,(78-41):4:78]),1,1,:)),2),1,[])*0.006;
+
+        % Scatter plot        
+            hold on
+            scatter(uts_all, kts_all, 'k', 'filled', 'MarkerFaceAlpha',.2,'MarkerEdgeAlpha',.2)
+
+        % Limits
+        xlim([0 200])
+        ylim([0 500])
+
+        % Axis
+        xlabel('Urchin biomass (kg.60m^2)')
+        ylabel('Kelp biomass (kg.60m^2)')
 
 %% Plot distributions of mean biomass across all replicates (where kelp persists)
     % 
@@ -149,34 +149,34 @@
     %     find(kelp_avg==0) % exti = find(kelp_avg==0);
 
 %% Plot SIMS persistence (Kelp 🌿) over time (for multiple reps, single scenario)
-    % 
-    % % Plot
-    %     figure()
-    %     hold on
-    % 
-    %     % Over seasons? (note: baseline always at the end)
-    %         % plot((1:T2+1), sum(kt2(2, :, :)>0, 3)./RR, 'k', 'LineWidth', 4) % baseline
-    %         % plot((1:T2+1), sum(kt2(2, :, :)>0, 3)./RR, 'b', 'LineWidth', 4) % management (note: choose color)
-    % 
-    %     % Over years
-    %         plot(((0:T2)/4), sum(kt2(2, :, :)>0, 3)./RR, 'c--', 'LineWidth',4) % baseline
-    %         % plot(((0:T2)/4), sum(kt2(2, :, :)>0, 3)./RR, 'b', 'LineWidth',4) % management (note: choose color)
-    % 
-    %     % When does management starts?
-    %         % xline((dist.yrs(1)/4),'--','Mng. Period','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',26) % start of management (years)
-    %         % xline((dist.yrs(1)/4)+2,'--','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',26) % start of management (years)
-    %         % xline(dist.yrs(1),'--','Start Mng','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',22) % start of management (seasons)
-    %         % xline(buffer/4,'--','Sea Otter Reintroduction','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',26) % Sea otter reintroduction (years)
-    % 
-    %     % Limits
-    %         xlim([0,25])  
-    %         ylim([0,1.005])
-    %         % ylim([0,RR])
-    % 
-    %     % Axis
-    %         % ylabel('Proportion of Kelp Forests Persisting','FontSize',16)
-    %         % xlabel('Years','FontSize',16)
-    %         % xlabel('Timesteps (seasons)')          
+
+    % Plot
+        figure()
+        hold on
+
+        % Over seasons? (note: baseline always at the end)
+            % plot((1:T2+1), sum(kt2(2, :, :)>0, 3)./RR, 'k', 'LineWidth', 4) % baseline
+            % plot((1:T2+1), sum(kt2(2, :, :)>0, 3)./RR, 'b', 'LineWidth', 4) % management (note: choose color)
+
+        % Over years
+            plot(((0:T2)/4), sum(kt2(2, :, :)>0, 3)./RR, 'k', 'LineWidth',4) % baseline
+            % plot(((0:T2)/4), sum(kt2(2, :, :)>0, 3)./RR, 'b', 'LineWidth',4) % management (note: choose color)
+
+        % When does management starts?
+            % xline((dist.yrs(1)/4),'--','Mng. Period','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',26) % start of management (years)
+            % xline((dist.yrs(1)/4)+2,'--','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',26) % start of management (years)
+            % xline(dist.yrs(1),'--','Start Mng','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',22) % start of management (seasons)
+            % xline(buffer/4,'--','Sea Otter Reintroduction','Color','k','LabelHorizontalAlignment','left','LabelVerticalAlignment','bottom','FontSize',26) % Sea otter reintroduction (years)
+
+        % Limits
+            % xlim([0,25])  
+            ylim([0,1.005])
+            % ylim([0,RR])
+
+        % Axis
+            % ylabel('Proportion of Kelp Forests Persisting','FontSize',16)
+            % xlabel('Years','FontSize',16)
+            % xlabel('Timesteps (seasons)')          
 
 %% URCHIN 🟣 BIOMASS & CRAB 🦀 DENSITIES DISTRIBUTION ACROSS REPLICATES (seasonal scale - loop)
     % 
@@ -480,32 +480,32 @@
     %             title('Adult crab densities Mean ± 5–95%')
 
 %% CRAB 🦀 DENSITIES DISTRIBUTION ACROSS REPLICATES (yearly smoothed)
-    % 
-    % figure()
-    % 
-    %     window = 4;                         % 1 year (4 seasonal steps)
-    %     t = (0:size(ut2,2)-1)/4;            % time in years
-    % 
-    %         % Fishable Crab 🦀 plot
-    %             hold on
-    % 
-    %             C = squeeze(sum(cmt2(17:24,:,:),1))';  % R x T
-    % 
-    %             m = movmedian(mean(C,1), window);
-    %             p95 = movmedian(prctile(C,95,1), window);
-    %             p05 = movmedian(prctile(C,5,1), window);
-    % 
-    %             fill([t fliplr(t)], [p95 fliplr(p05)], ...
-    %                  [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.4);
-    % 
-    %             plot(t, m, 'k--','LineWidth',1.5);
-    % 
-    %             xlim([20/4 100/4])
-    %             ylim([0 2000])
-    %             grid on
-    %             % ylabel('Fishable crab biomass (kg/ha)')
-    %             % xlabel('Years')
-    %             % title('Fishable crab densities Mean ± 5–95%')
+
+    figure()
+
+        window = 4;                         % 1 year (4 seasonal steps)
+        t = (0:size(ut2,2)-1)/4;            % time in years
+
+            % Fishable Crab 🦀 plot
+                hold on
+
+                C = squeeze(sum(cmt2(17:24,:,:),1))';  % R x T
+
+                m = movmedian(mean(C,1), window);
+                p95 = movmedian(prctile(C,75,1), window);
+                p05 = movmedian(prctile(C,50,1), window);
+
+                fill([t fliplr(t)], [p95 fliplr(p05)], ...
+                     [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.4);
+
+                plot(t, m, 'k--','LineWidth',1.5);
+
+                % xlim([20/4 100/4])
+                % ylim([0 2000])
+                grid on
+                % ylabel('Fishable crab biomass (kg/ha)')
+                % xlabel('Years')
+                % title('Fishable crab densities Mean ± 5–95%')
 
 %% FISHABLE DENSITIES OF CRAB (NUMBERS)
     % 

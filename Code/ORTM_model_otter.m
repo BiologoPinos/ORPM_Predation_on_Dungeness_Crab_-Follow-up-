@@ -45,7 +45,10 @@
 % Choose your model (this determines which model to run, CA vs OR)
     model = 'Oregon_Andres'; % opts: 'California_Jess' | 'Oregon_Andres'
 
-% Choose your kelp    
+% Choose your kelp scenario
+    kelp_modes = {'barren', 'permanent', 'standard'};
+
+% Choose your kelp     
     kelp_species = 'Bull_kelp'; % opt: 'Giant_kelp' | 'Bull_kelp' | 'Bull_kelp_north' | 'Bull_kelp_south'
 
 % Choose your urchins
@@ -65,7 +68,7 @@
     T2 = 40*4; % for kelp-urchin runs
 
 % Number of replicates (RR) - Max 10000 because of ORSO 
-    RR =  10000;
+    RR =  100;
 
 % Length of run + buffer
     tmax = T2+100;
@@ -97,6 +100,13 @@
         kt0 = [8*10^4, 8*10^4, 8*10^5];           % Bull-kelp variants
     end
 
+    % Permanent seasonal kelp biomass (kg/ha)
+    % Columns: Winter, Spring, Summer, Autumn
+    % Rows: Juvenile, Adult, Drift
+    kelp_seasonal = [ 0,   0,   15423,   0;    
+                      94545,  15944,  21512,  62289;    
+                      68564,  94525,  66049,  59014 ];
+
 % URCHINS 🟣 [juvenile, hiding, expose]
     ut0 = [0, 1.92*10^3, 2.15*10^3];
     % ut0 = [0, 0, 0]; 
@@ -117,7 +127,7 @@
     % xt0 = 0;
 
     
-%% 4) MANAGEMNET & DISTURBANCE -------------------------- 
+%% 4) MANAGEMNET & DISTURBANCE & KELP SCENARIOS -------------------------- 
 
     % User Note: Modify ParaMngt_Implicit.m script accordingly  
     
@@ -143,7 +153,7 @@
         dist.hij = kelp.hij; % dist.hij = repmat(cell2mat(kelp.bhij) .* reshape([1.15 1.05 1.2 1.3],1,1,4), 1, 1, 1, tmax/4); % for heat wave version
 
 % Which management scenario to run over?
-    mngt_scen = 'restoration'; % 'none'; % 'restoration'; % 'culling'; % 'cull&rest';  
+    mngt_scen = 'none'; % 'none'; % 'restoration'; % 'culling'; % 'cull&rest';  
 
 % Get vector values
     mngt = ParaMngt_Implicit(mngt_scen);
@@ -156,6 +166,12 @@
     urchin.time_vec = mngt.time_vec;
     kelp.strategy   = mngt.strategy;
     kelp.time_vec   = mngt.time_vec;
+
+% Permanent kelp biomass
+    dist.kelp_seasonal = kelp_seasonal;
+
+% Default kelp dynamics
+    dist.kelp_mode = 'permanent'; % 'barren'; 'permanent'; 'standard'
 
 
 %% 5) PRE-ASSIGN VARIABLES (empty vectors) --------------------------
