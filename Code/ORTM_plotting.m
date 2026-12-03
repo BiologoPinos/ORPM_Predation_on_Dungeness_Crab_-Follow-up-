@@ -12,7 +12,7 @@
 %% Single replicate run: urchin-kelp (validation)
 
     % Which replicate? 
-        R = 9;
+        R = 100;
 
     % Plot dynamics
         figure()
@@ -480,36 +480,185 @@
     %             title('Adult crab densities Mean ± 5–95%')
 
 %% CRAB 🦀 DENSITIES DISTRIBUTION ACROSS REPLICATES (yearly smoothed)
+    % 
+    % figure()
+    % 
+    %     window = 4;                         % 1 year (4 seasonal steps)
+    %     t = (0:size(ut2,2)-1)/4;            % time in years
+    % 
+    %         % Fishable Crab 🦀 plot
+    %             hold on
+    % 
+    %             C = squeeze(sum(cmt2(17:24,:,:),1))';  % R x T
+    % 
+    %             m = movmedian(mean(C,1), window);
+    %             p95 = movmedian(prctile(C,75,1), window);
+    %             p05 = movmedian(prctile(C,50,1), window);
+    % 
+    %             fill([t fliplr(t)], [p95 fliplr(p05)], ...
+    %                  [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.4);
+    % 
+    %             plot(t, m, 'k--','LineWidth',1.5);
+    % 
+    %             xlim([20/4 400/4])
+    %             % ylim([0 2000])
+    %             grid on
+    %             % ylabel('Fishable crab biomass (kg/ha)')
+    %             % xlabel('Years')
+    %             % title('Fishable crab densities Mean ± 5–95%')
+
+
+%% CRAB 🦀 DENSITIES DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
+    % 
+    % figure()
+    % 
+    %     t = (0:4:size(cmts,2)-1)/4;         % time in years (start of winter each year)
+    % 
+    %     % Fishable Crab 🦀 plot
+    %         hold on
+    % 
+    %         C = squeeze(sum(cmts(17:24,1:4:end,1,1,1,:) .* crab.weight{1}(17:24),1))';  % R x years (kg/ha)
+    % 
+    %         m = median(C,1);                                 % median
+    %         q = prctile(C,[5 25 75 95],1);                   % rows: 5th, 25th, 75th, 95th percentile
+    % 
+    %         % fill([t fliplr(t)], [q(4,:) fliplr(q(1,:))], ...
+    %         %     [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.25, 'DisplayName','90% of replicates');
+    % 
+    %         fill([t fliplr(t)], [q(3,:) fliplr(q(2,:))], ...
+    %             [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.5, 'DisplayName','50% of replicates');
+    % 
+    %         plot(t, m, 'k--','LineWidth',1.5, 'DisplayName','Median');
+    % 
+    %         legend('Location','best')
+    % 
+    %         xlim([40/4 400/4])
+    %         % ylim([0 2000])
+    %         grid on
+    %         % ylabel('Fishable crab biomass (kg/ha)')
+    %         % xlabel('Years')
+    %         % title('Fishable crab biomass, annual (start of winter)')
+
+
+%% CRAB 🦀 DENSITIES DISTRIBUTION ACROSS REPLICATES (annual, fixed season) - Pooling all 8 gives tighter percentiles
 
     figure()
 
-        window = 4;                         % 1 year (4 seasonal steps)
-        t = (0:size(ut2,2)-1)/4;            % time in years
+        t = (0:4:size(cmts,2)-1)/4;         % time in years (start of winter each year)
+        
+        % Fishable Crab ?? plot
+            hold on
+            
+            C = squeeze(sum(cmts(17:24,1:4:end,1,1,:,:) .* crab.weight{1}(17:24),1));  % years x passes x R (kg/ha)
+            C = reshape(C, size(C,1), [])';                                            % (passes*R) x years
+            
+            m = median(C,1);                                 % median
+            q = prctile(C,[5 25 75 95],1);                   % rows: 5th, 25th, 75th, 95th percentile
+            
+            % fill([t fliplr(t)], [q(4,:) fliplr(q(1,:))], ...
+            %     [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.25, 'DisplayName','90% of replicates');
+            
+            fill([t fliplr(t)], [q(3,:) fliplr(q(2,:))], ...
+                [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.5, 'DisplayName','50% of replicates');
+            
+            plot(t, m, 'k--','LineWidth',1.5, 'DisplayName','Median');
 
-            % Fishable Crab 🦀 plot
-                hold on
+            xline(otter_reintro_buffer/4, 'k:', 'LineWidth',1.5, 'DisplayName','Otter introduction');
+            
+            legend('Location','best')
+            
+            xlim([40/4 t(end)])
+            ylim([0 800])
+            grid on
+            ylabel('Fishable male crab biomass (kg/ha)')
+            xlabel('Year of simulation')
+            title(sprintf('Fishable crab biomass, annual (start of winter), n = %d replicates', size(C,1)))
 
-                C = squeeze(sum(cmt2(17:24,:,:),1))';  % R x T
 
-                m = movmedian(mean(C,1), window);
-                p95 = movmedian(prctile(C,75,1), window);
-                p05 = movmedian(prctile(C,50,1), window);
+            %% HIDING URCHIN ?? BIOMASS DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
 
-                fill([t fliplr(t)], [p95 fliplr(p05)], ...
-                     [1 0.6 0.2], 'EdgeColor','none','FaceAlpha',0.4);
+            figure()
 
-                plot(t, m, 'k--','LineWidth',1.5);
+            t = (0:4:size(uts,2)-1)/4;          % time in years (start of winter each year)
 
-                % xlim([20/4 100/4])
-                % ylim([0 2000])
-                grid on
-                % ylabel('Fishable crab biomass (kg/ha)')
-                % xlabel('Years')
-                % title('Fishable crab densities Mean ± 5–95%')
+            % Adult Hiding Urchin ?? plot
+            hold on
+
+            U = squeeze(uts(2,1:4:end,1,1,:,:));             % years x passes x R (kg/ha)
+            U = reshape(U, size(U,1), [])';                  % (passes*R) x years
+
+            m = median(U,1);                                 % median
+            q = prctile(U,[5 25 75 95],1);                   % rows: 5th, 25th, 75th, 95th percentile
+
+            % fill([t fliplr(t)], [q(4,:) fliplr(q(1,:))], ...
+            %     [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.25, 'DisplayName','90% of replicates');
+
+            fill([t fliplr(t)], [q(3,:) fliplr(q(2,:))], ...
+                [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.5, 'DisplayName','50% of replicates');
+
+            plot(t, m, 'k--','LineWidth',1.5, 'DisplayName','Median');
+
+            xline(otter_reintro_buffer/4, 'k:', 'LineWidth',1.5, 'DisplayName','Otter introduction');
+
+            legend('Location','best')
+
+            xlim([40/4 t(end)])
+            ylim([0 inf])
+            grid on
+            ylabel('Adult hiding urchin biomass (kg/ha)')
+            xlabel('Year of simulation')
+            title(sprintf('Adult hiding urchin biomass, annual (start of winter), n = %d replicates', size(U,1)))
+
+
+            %% EXPOSED URCHIN ?? BIOMASS DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
+
+            figure()
+
+            t = (0:4:size(uts,2)-1)/4;          % time in years (start of winter each year)
+
+            % Adult Exposed Urchin ?? plot
+            hold on
+
+            U = squeeze(uts(3,1:4:end,1,1,:,:));             % years x passes x R (kg/ha)
+            U = reshape(U, size(U,1), [])';                  % (passes*R) x years
+
+            m = median(U,1);                                 % median
+            q = prctile(U,[5 25 75 95],1);                   % rows: 5th, 25th, 75th, 95th percentile
+
+            % fill([t fliplr(t)], [q(4,:) fliplr(q(1,:))], ...
+            %     [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.25, 'DisplayName','90% of replicates');
+
+            fill([t fliplr(t)], [q(3,:) fliplr(q(2,:))], ...
+                [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.5, 'DisplayName','50% of replicates');
+
+            plot(t, m, 'k--','LineWidth',1.5, 'DisplayName','Median');
+
+            xline(otter_reintro_buffer/4, 'k:', 'LineWidth',1.5, 'DisplayName','Otter introduction');
+
+            legend('Location','best')
+
+            xlim([40/4 t(end)])
+            ylim([0 inf])
+            grid on
+            ylabel('Adult exposed urchin biomass (kg/ha)')
+            xlabel('Year of simulation')
+            title(sprintf('Adult exposed urchin biomass, annual (start of winter), n = %d replicates', size(U,1)))
+
+
+%% SAVE SIMULATION RESULTS
+    
+    fname = fullfile('Model outputs', sprintf('ORPM_%s_%s_%s_%s.mat', ...
+        mngt_scen, dist.kelp_mode, erase(otter_population,'.csv'), datestr(now,'yyyymmdd')));
+    
+    save(fname, 'cmts','cfts','uts','kts','prey_consumed','kelp_pers_t','kelp_avg', ...   % results
+        'crab','kelp','urchin','dist','mngt','pred_forced', ...                   % parameters and forcing
+        'mngt_scen','model','kelp_species','urchin_species','crab_species', ...   % scenario settings
+        'otter_population','RR','T1','T2','kt0','ut0','cft0','cmt0','xt0', ...   % run settings
+        '-v7.3');
 
 %% FISHABLE DENSITIES OF CRAB (NUMBERS)
     % 
-     % Fishable Male Crab Densities 🦀
+     % % Fishable Male Crab Densities 🦀
      % 
      %    % Time period
      %        % TP = 21:40;     % yr 5-10
@@ -627,37 +776,4 @@
     %         % Display
     %             disp(PreyTable)
 
-%% SCATTER: prey consumed vs otter density
-    % 
-    % % Extract otter (T x RR)
-    % otter = squeeze(pred_forced(1:T2,:));
-    % 
-    % % Flatten otter
-    % otter_vec = otter(:);
-    % 
-    % figure()
-    % tiledlayout(2,2)
-    % 
-    % labels = {'Hiding urchins','Exposed urchins','Female crabs','Male crabs'};
-    % 
-    % for k = 1:4
-    % 
-    %     nexttile; hold on
-    % 
-    %     % Extract prey consumed (T x RR)
-    %     pc = squeeze(prey_consumed2(k,:,:)); 
-    % 
-    %     % Flatten
-    %     pc_vec = pc(:);
-    % 
-    %     % Scatter
-    %     scatter(otter_vec, pc_vec, 10, 'filled', ...
-    %         'MarkerFaceAlpha', 0.2)
-    % 
-    %     % Labels
-    %     xlabel('Otter density (Kg/ha)')
-    %     ylabel('Prey consumed (Kg/ha)')
-    %     title(labels{k})
-    % 
-    %     grid on
-    % end
+ 

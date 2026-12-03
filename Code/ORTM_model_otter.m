@@ -28,9 +28,9 @@
     clc     % clear command window
 
 % add paths
-    addpath('functions\', 'functions\cbrewer')
-    addpath('Model outputs\')
-    addpath('Model inputs')
+    addpath('./functions', 'functions/cbrewer/')
+    addpath('./Model outputs')
+    addpath('./Model inputs')
     ORSO = './Model inputs';
 
 % set random number
@@ -58,17 +58,17 @@
     crab_species = 'Dungeness_OR_LogNorm'; % opt: 'Dungeness_OR_Norm' | 'Dungeness_OR_LogNorm'
 
 % Choose your sea otters
-    otter_population = 'Table0.csv'; % opt: 'Table0.csv' | 'Scenario-High_SuccessSegment-S6.csv'
+    otter_population = 'Scenario-High_SuccessSegment-S6.csv'; % opt: 'Table0.csv' | 'Scenario-High_SuccessSegment-S6.csv'
     
 
 %% 2) MODEL PARAMETERS (Set for "realism") --------------------------
 
 % Run-times/time-steps [winter, spring, summer, autumn]
     T1 = 30*4; % for simulated predator runs
-    T2 = 40*4; % for kelp-urchin runs
+    T2 = 100*4; % for kelp-urchin runs
 
 % Number of replicates (RR) - Max 10000 because of ORSO 
-    RR =  100;
+    RR =  5000;
 
 % Length of run + buffer
     tmax = T2+100;
@@ -78,7 +78,7 @@
 
 % Urchin parameters
     urchin = ParaUrchin_Implicit(tmax, urchin_species);
-        urchin.phi = 0;
+        urchin.phi = 0; % 0; % 1; % 2;
         
 % Crab (Dungeness) parameters
     crab = ParaCrab_Implicit(tmax, crab_species);
@@ -88,7 +88,7 @@
 
 % Predator forced inputs (sea otters, OR_model)
     ORSO_data = fullfile(ORSO, otter_population);
-    otter_reintro_buffer = 5*4; % 5*4; % 0; % Buffer allows kelp–urchin to stabilize
+    otter_reintro_buffer = 15*4; % 5*4; % 0; % Buffer allows kelp–urchin to stabilize
             
 
 %% 3) INITIAL CONDITIONS (Set for "realism") --------------------------
@@ -171,7 +171,7 @@
     dist.kelp_seasonal = kelp_seasonal;
 
 % Default kelp dynamics
-    dist.kelp_mode = 'permanent'; % 'barren'; 'permanent'; 'standard'
+    dist.kelp_mode = 'barren'; % 'barren'; 'permanent'; 'standard'
 
 
 %% 5) PRE-ASSIGN VARIABLES (empty vectors) --------------------------
