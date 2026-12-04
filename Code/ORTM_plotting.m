@@ -575,33 +575,33 @@
             title(sprintf('Fishable crab biomass, annual (start of winter), n = %d replicates', size(C,1)))
 
 
-            %% HIDING URCHIN ?? BIOMASS DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
+%% HIDING URCHIN ?? BIOMASS DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
 
-            figure()
-
-            t = (0:4:size(uts,2)-1)/4;          % time in years (start of winter each year)
-
-            % Adult Hiding Urchin ?? plot
-            hold on
-
+    figure()
+    
+        t = (0:4:size(uts,2)-1)/4;          % time in years (start of winter each year)
+        
+        % Adult Hiding Urchin ?? plot
+        hold on
+        
             U = squeeze(uts(2,1:4:end,1,1,:,:));             % years x passes x R (kg/ha)
             U = reshape(U, size(U,1), [])';                  % (passes*R) x years
-
+            
             m = median(U,1);                                 % median
             q = prctile(U,[5 25 75 95],1);                   % rows: 5th, 25th, 75th, 95th percentile
-
+            
             % fill([t fliplr(t)], [q(4,:) fliplr(q(1,:))], ...
             %     [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.25, 'DisplayName','90% of replicates');
-
+            
             fill([t fliplr(t)], [q(3,:) fliplr(q(2,:))], ...
                 [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.5, 'DisplayName','50% of replicates');
-
+            
             plot(t, m, 'k--','LineWidth',1.5, 'DisplayName','Median');
-
+            
             xline(otter_reintro_buffer/4, 'k:', 'LineWidth',1.5, 'DisplayName','Otter introduction');
-
+            
             legend('Location','best')
-
+            
             xlim([40/4 t(end)])
             ylim([0 inf])
             grid on
@@ -610,33 +610,33 @@
             title(sprintf('Adult hiding urchin biomass, annual (start of winter), n = %d replicates', size(U,1)))
 
 
-            %% EXPOSED URCHIN ?? BIOMASS DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
+%% EXPOSED URCHIN ?? BIOMASS DISTRIBUTION ACROSS REPLICATES (annual, fixed season)
 
-            figure()
-
-            t = (0:4:size(uts,2)-1)/4;          % time in years (start of winter each year)
-
-            % Adult Exposed Urchin ?? plot
-            hold on
-
+    figure()
+    
+        t = (0:4:size(uts,2)-1)/4;          % time in years (start of winter each year)
+        
+        % Adult Exposed Urchin ?? plot
+        hold on
+        
             U = squeeze(uts(3,1:4:end,1,1,:,:));             % years x passes x R (kg/ha)
             U = reshape(U, size(U,1), [])';                  % (passes*R) x years
-
+            
             m = median(U,1);                                 % median
             q = prctile(U,[5 25 75 95],1);                   % rows: 5th, 25th, 75th, 95th percentile
-
+            
             % fill([t fliplr(t)], [q(4,:) fliplr(q(1,:))], ...
             %     [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.25, 'DisplayName','90% of replicates');
-
+            
             fill([t fliplr(t)], [q(3,:) fliplr(q(2,:))], ...
                 [0.6 0.4 0.8], 'EdgeColor','none','FaceAlpha',0.5, 'DisplayName','50% of replicates');
-
+            
             plot(t, m, 'k--','LineWidth',1.5, 'DisplayName','Median');
-
+            
             xline(otter_reintro_buffer/4, 'k:', 'LineWidth',1.5, 'DisplayName','Otter introduction');
-
+            
             legend('Location','best')
-
+            
             xlim([40/4 t(end)])
             ylim([0 inf])
             grid on
