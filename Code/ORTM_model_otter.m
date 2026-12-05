@@ -58,17 +58,17 @@
     crab_species = 'Dungeness_OR_LogNorm'; % opt: 'Dungeness_OR_Norm' | 'Dungeness_OR_LogNorm'
 
 % Choose your sea otters
-    otter_population = 'Table0.csv'; % opt: 'Table0.csv' | 'Scenario-High_SuccessSegment-S6.csv'
+    otter_population = 'Scenario-Low_SuccesSegment-S6.csv'; % opt: 'Table0.csv' | 'Scenario-High_SuccessSegment-S6.csv'
     
 
 %% 2) MODEL PARAMETERS (Set for "realism") --------------------------
 
 % Run-times/time-steps [winter, spring, summer, autumn]
     T1 = 30*4; % for simulated predator runs
-    T2 = 40*4; % for kelp-urchin runs
+    T2 = 100*4; % for kelp-urchin runs
 
 % Number of replicates (RR) - Max 10000 because of ORSO 
-    RR =  10;
+    RR =  5000;
 
 % Length of run + buffer
     tmax = T2+100;

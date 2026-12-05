@@ -47,3 +47,19 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+/Code/Model outputs/ORPM_none_barren_Scenario-High_SuccessSegment-S6_20261203.mat
+
+/Code/Model outputs/ORPM_none_barren_Table0_20261203.mat
+
+/Code/Model outputs/ORPM_none_permanent_Scenario-High_SuccessSegment-S6_20261203.mat
+
+/Code/Model outputs/ORPM_none_permanent_Table0_20261203.mat
+
+/Code/Model outputs/ORPM_none_standard_Scenario-High_SuccessSegment-S6_20261202.mat
+
+/Code/Model outputs/ORPM_none_standard_Table0_20261203.mat
+
+/Code/Model outputs/ORPM_none_permanent_Scenario-Low_SuccesSegment-S6_20261204.mat
+
+/Code/Model outputs/ORPM_none_barren_Scenario-Low_SuccesSegment-S6_20261204.mat
