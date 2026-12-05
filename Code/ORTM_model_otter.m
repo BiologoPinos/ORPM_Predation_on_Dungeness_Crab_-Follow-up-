@@ -171,7 +171,7 @@
     dist.kelp_seasonal = kelp_seasonal;
 
 % Default kelp dynamics
-    dist.kelp_mode = 'barren'; % 'barren'; 'permanent'; 'standard'
+    dist.kelp_mode = 'standard'; % 'standard'; 'permanent'; 'standard'
 
 
 %% 5) PRE-ASSIGN VARIABLES (empty vectors) --------------------------
