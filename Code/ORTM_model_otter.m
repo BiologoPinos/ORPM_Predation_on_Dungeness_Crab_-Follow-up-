@@ -58,7 +58,7 @@
     crab_species = 'Dungeness_OR_LogNorm'; % opt: 'Dungeness_OR_Norm' | 'Dungeness_OR_LogNorm'
 
 % Choose your sea otters
-    otter_population = 'Scenario-Low_SuccesSegment-S6.csv'; % opt: 'Table0.csv' | 'Scenario-High_SuccessSegment-S6.csv'
+    otter_population = 'Scenario-Low_SuccesSegment-S6.csv'; % opt: 'Table0.csv' | 'Scenario-Low_SuccesSegment-S6.csv' | 'Scenario-High_SuccessSegment-S6.csv'
     
 
 %% 2) MODEL PARAMETERS (Set for "realism") --------------------------
@@ -78,7 +78,7 @@
 
 % Urchin parameters
     urchin = ParaUrchin_Implicit(tmax, urchin_species);
-        urchin.phi = 0; % 0; % 1; % 2;
+        urchin.phi = 1; % 0; % 1; % 2;
         
 % Crab (Dungeness) parameters
     crab = ParaCrab_Implicit(tmax, crab_species);
@@ -171,7 +171,7 @@
     dist.kelp_seasonal = kelp_seasonal;
 
 % Default kelp dynamics
-    dist.kelp_mode = 'standard'; % 'standard'; 'permanent'; 'standard'
+    dist.kelp_mode = 'barren'; % 'barren'; 'permanent'; 'standard'
 
 
 %% 5) PRE-ASSIGN VARIABLES (empty vectors) --------------------------
